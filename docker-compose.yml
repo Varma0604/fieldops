@@ -1,0 +1,87 @@
+x-api: &python
+  build: ./api
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fieldops
+      POSTGRES_USER: fieldops
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/init-local.sh}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldops"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["queue:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  inventory:
+    <<: *python
+    command: ["uvicorn", "app.mock:app", "--host", "0.0.0.0", "--port", "8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/inventory?limit=1')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    <<: *python
+    environment:
+      DATABASE_URL: postgresql+psycopg://fieldops:${DB_PASSWORD}@postgres:5432/fieldops
+      HARBOR_INVENTORY_URL: http://inventory:8001/inventory
+      MAPPINGS_DIR: /mappings
+      FIELDOPS_MODE: private
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?missing webhook secret}
+      VIEWER_TOKEN: ${VIEWER_TOKEN:?missing viewer}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:?missing operator}
+    volumes: ["./docs/tenants:/mappings:ro"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  worker:
+    <<: *python
+    command: ["python", "-m", "app.worker"]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      API_URL: http://api:8000
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN}
+    depends_on:
+      api: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  dashboard:
+    build: ./dashboard
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8000
+      VIEWER_TOKEN: ${VIEWER_TOKEN}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./.local/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metrics:/prometheus
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  db:
+  queue:
+  metrics:

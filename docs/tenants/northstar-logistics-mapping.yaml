@@ -1,0 +1,14 @@
+tenant: northstar-logistics
+name: Northstar Logistics
+industry: Logistics
+sources:
+  csv:
+    adapter: csv
+    id: shipment_ref
+    mapping: {shipment_id: shipment_ref, status: carrier_state, occurred_at: event_time, facility: origin_hub, priority: service_tier}
+    required: [shipment_id, status, occurred_at, facility]
+  carrier:
+    adapter: webhook
+    id: event_id
+    mapping: {shipment_id: shipment_ref, status: carrier_state, occurred_at: event_time, facility: origin_hub}
+    required: [shipment_id, status, occurred_at, facility]

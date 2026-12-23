@@ -1,0 +1,17 @@
+tenant: cedar-campus
+name: Cedar Campus Equipment
+industry: Education
+sources:
+  checkouts:
+    adapter: csv
+    id: loan_number
+    mapping:
+      loan_id: loan_number
+      sku: asset_tag
+      facility: desk
+      occurred_at: checked_out_at
+    required:
+    - loan_id
+    - sku
+    - facility
+    - occurred_at

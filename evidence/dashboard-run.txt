@@ -1,0 +1,58 @@
+waiting for server to start.... done
+server started
+   ▲ Next.js 15.5.31
+   - Local:        http://127.0.0.1:18080
+   - Network:      http://127.0.0.1:18080
+
+ ✓ Starting...
+ ✓ Ready in 375ms
+/tenants/northstar-logistics/csv {'ACCEPTED': 1244, 'REVIEW': 6, 'DUPLICATE': 0, 'REPLAYED': 0}
+/tenants/northstar-logistics/csv {'ACCEPTED': 0, 'REVIEW': 0, 'DUPLICATE': 25, 'REPLAYED': 0}
+/tenants/harbor-retail/csv?source=purchase-orders {'ACCEPTED': 117, 'REVIEW': 3, 'DUPLICATE': 0, 'REPLAYED': 0}
+rest {'ACCEPTED': 900, 'REVIEW': 0, 'DUPLICATE': 0, 'REPLAYED': 0}
+24 signed carrier events delivered
+1797994407099-0
+1797994407099-0 {'status': 'complete', 'counts': {'ACCEPTED': 250, 'REVIEW': 0, 'DUPLICATE': 0, 'REPLAYED': 0}}
+{"status": "complete", "counts": {"ACCEPTED": 250, "REVIEW": 0, "DUPLICATE": 0, "REPLAYED": 0}}
+1797994407338-0
+1797994407338-0 {'status': 'complete', 'counts': {'ACCEPTED': 0, 'REVIEW': 0, 'DUPLICATE': 250, 'REPLAYED': 0}}
+{"status": "complete", "counts": {"ACCEPTED": 0, "REVIEW": 0, "DUPLICATE": 250, "REPLAYED": 0}}
+FieldOps
+Integration monitor
+Operations overview
+↻  Refresh
+Rows received
+2,819
+Accepted records
+2,535
+Duplicates skipped
+275
+Open reviews
+9
+Tenant health
+Harbor Retail
+Retail
+Data quality
+99.76%
+1,267 accepted
+3 open reviews
+Low stock 72
+Stock mismatch 38
+Northstar Logistics
+Logistics
+Data quality
+99.53%
+1,268 accepted
+6 open reviews
+Delayed 73
+Source activity
+Source	Tenant	Received	Accepted	Duplicates	Open reviews	Last success · UTC
+Inventory API	Harbor Retail	1,400	1,150	250	0	2026-12-23 02:53:27
+Purchase orders	Harbor Retail	120	117	0	3	2026-12-23 02:53:26
+Shipment CSV	Northstar Logistics	1,275	1,244	25	6	2026-12-23 02:53:26
+Carrier webhook	Northstar Logistics	24	24	0	0	2026-12-23 02:53:26
+
+Quality measures accepted records as a share of accepted records and open reviews. Operational alerts count flagged records.
+Desktop and mobile checks passed
+waiting for server to shut down.... done
+server stopped

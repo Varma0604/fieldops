@@ -1,0 +1,51 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        ports: ['5432:5432']
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: api_test
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults: { run: { working-directory: api } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: python -m tools.verify_evidence ../evidence/local
+      - run: python -m pytest -q
+      - run: python -m pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://postgres:ci@localhost/api_test
+      - run: bash tools/run-local.sh ../test-results
+        env:
+          DATABASE_URL: postgresql+psycopg://postgres:ci@localhost/postgres
+      - uses: actions/upload-artifact@v4
+        with: { name: synthetic-replay, path: test-results }
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/init-local.sh && docker compose config --quiet
+      - run: docker compose up --build -d --wait
+      - run: docker compose exec -T api python -m tools.demo
+      - run: docker compose exec -T worker python -m app.worker enqueue --offset 900 --limit 250 --wait
+      - run: curl -fsS --retry 5 --retry-connrefused http://localhost:3000/ | grep -q 'Northstar Logistics'
+      - if: always()
+        run: docker compose down
+  infra:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/terraform } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: 1.11.4 }
+      - run: python package.py
+      - run: terraform fmt -check && terraform init -backend=false && terraform validate

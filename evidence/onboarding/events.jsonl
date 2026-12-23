@@ -1,0 +1,7 @@
+{"step": "discovery_template_opened", "unix": 1797994250.6880436, "utc": "2026-12-23T02:50:50.688049+00:00"}
+{"step": "discovery_completed", "unix": 1797994250.7397974, "utc": "2026-12-23T02:50:50.739802+00:00", "sha256": "04b19a47d72e73899ddaa814ec21ee5c479fef0203e277b6f9c165b24610df30"}
+{"step": "mapping_generated", "unix": 1797994250.7404318, "utc": "2026-12-23T02:50:50.740432+00:00", "sha256": "1df9ff5fcb543327808e2205deab06604ca8eb307edd2992c34d49b736520828"}
+{"step": "config_loaded", "unix": 1797994252.758146, "utc": "2026-12-23T02:50:52.758148+00:00", "tenants": ["cedar-campus", "harbor-retail", "northstar-logistics"]}
+{"step": "ACCEPTED", "unix": 1797994252.7688432, "utc": "2026-12-23T02:50:52.768844+00:00", "counts": {"ACCEPTED": 3, "REVIEW": 0, "DUPLICATE": 0, "REPLAYED": 0}, "elapsed_seconds": 2.081, "sample_hash": "b0a443bcad87e1b5da3a78049788c98522b1e7eaa0cb19145549fb7983a70f40"}
+{"step": "DUPLICATE", "unix": 1797994252.7780664, "utc": "2026-12-23T02:50:52.778067+00:00", "counts": {"ACCEPTED": 0, "REVIEW": 0, "DUPLICATE": 3, "REPLAYED": 0}, "elapsed_seconds": 2.09, "sample_hash": "b0a443bcad87e1b5da3a78049788c98522b1e7eaa0cb19145549fb7983a70f40"}
+{"step": "verified", "unix": 1797994252.782657, "utc": "2026-12-23T02:50:52.782657+00:00", "reconciliation": {"tenant": "cedar-campus", "total": 3, "accepted": 3, "review": 0, "duplicates": 3, "attempts": 6, "data_quality_score": 100.0, "alerts": {}, "sources": {"checkouts": {"accepted": 3, "review": 0, "duplicates": 3, "attempts": 6, "last_success": "2026-12-23T02:50:52.772832+00:00"}}}}

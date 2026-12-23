@@ -1,0 +1,209 @@
+{
+  "utc": "2026-12-23T02:48:02.535892+00:00",
+  "source": "local synthetic fixtures",
+  "machine": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "kernel": "6.18.64",
+    "python": "3.12.16",
+    "database": "16.2",
+    "logical_cpus": 9,
+    "packages": {
+      "sqlalchemy": "2.0.36",
+      "fastapi": "0.115.6",
+      "psycopg": "3.2.3",
+      "httpx": "0.28.1",
+      "uvicorn": "0.34.0"
+    },
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "memory_visible": "MemTotal:       10206448 kB"
+  },
+  "rows_per_tenant": 100000,
+  "batch_size": 1000,
+  "latency": "HTTP request, including commit. Nearest rank, milliseconds.",
+  "benchmark_sha256": "6d86aa0feafb2bb02aecdb113032412ca5fb588601551eeaebfcc94b76b89ef8",
+  "results": [
+    {
+      "tenant": "northstar-logistics",
+      "phase": "initial",
+      "seconds": 15.368,
+      "rows_per_second": 6507.01,
+      "p50_batch_ms": 153.755,
+      "p95_batch_ms": 202.541,
+      "counts": {
+        "ACCEPTED": 100000,
+        "REVIEW": 0,
+        "DUPLICATE": 0,
+        "REPLAYED": 0
+      },
+      "reconciliation": {
+        "tenant": "northstar-logistics",
+        "total": 100000,
+        "accepted": 100000,
+        "review": 0,
+        "duplicates": 0,
+        "attempts": 100000,
+        "data_quality_score": 100.0,
+        "alerts": {
+          "delayed": 5883
+        },
+        "sources": {
+          "csv": {
+            "accepted": 100000,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 100000,
+            "last_success": "2026-12-23T02:48:17.832766+00:00"
+          },
+          "carrier": {
+            "accepted": 0,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 0,
+            "last_success": null
+          }
+        }
+      },
+      "canonical": 100000,
+      "extra_rows": 0,
+      "audit_rows": 100000
+    },
+    {
+      "tenant": "northstar-logistics",
+      "phase": "replay",
+      "seconds": 20.3295,
+      "rows_per_second": 4918.96,
+      "p50_batch_ms": 204.486,
+      "p95_batch_ms": 247.714,
+      "counts": {
+        "ACCEPTED": 0,
+        "REVIEW": 0,
+        "DUPLICATE": 100000,
+        "REPLAYED": 0
+      },
+      "reconciliation": {
+        "tenant": "northstar-logistics",
+        "total": 100000,
+        "accepted": 100000,
+        "review": 0,
+        "duplicates": 100000,
+        "attempts": 200000,
+        "data_quality_score": 100.0,
+        "alerts": {
+          "delayed": 5883
+        },
+        "sources": {
+          "csv": {
+            "accepted": 100000,
+            "review": 0,
+            "duplicates": 100000,
+            "attempts": 200000,
+            "last_success": "2026-12-23T02:48:38.433906+00:00"
+          },
+          "carrier": {
+            "accepted": 0,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 0,
+            "last_success": null
+          }
+        }
+      },
+      "canonical": 100000,
+      "extra_rows": 0,
+      "audit_rows": 200000
+    },
+    {
+      "tenant": "harbor-retail",
+      "phase": "initial",
+      "seconds": 19.0667,
+      "rows_per_second": 5244.74,
+      "p50_batch_ms": 194.919,
+      "p95_batch_ms": 257.468,
+      "counts": {
+        "ACCEPTED": 100000,
+        "REVIEW": 0,
+        "DUPLICATE": 0,
+        "REPLAYED": 0
+      },
+      "reconciliation": {
+        "tenant": "harbor-retail",
+        "total": 100000,
+        "accepted": 100000,
+        "review": 0,
+        "duplicates": 0,
+        "attempts": 100000,
+        "data_quality_score": 100.0,
+        "alerts": {
+          "low_stock": 6000,
+          "mismatch": 3226
+        },
+        "sources": {
+          "inventory-api": {
+            "accepted": 100000,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 100000,
+            "last_success": "2026-12-23T02:48:57.640291+00:00"
+          },
+          "purchase-orders": {
+            "accepted": 0,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 0,
+            "last_success": null
+          }
+        }
+      },
+      "canonical": 100000,
+      "extra_rows": 0,
+      "audit_rows": 100000
+    },
+    {
+      "tenant": "harbor-retail",
+      "phase": "replay",
+      "seconds": 21.8812,
+      "rows_per_second": 4570.13,
+      "p50_batch_ms": 211.882,
+      "p95_batch_ms": 340.948,
+      "counts": {
+        "ACCEPTED": 0,
+        "REVIEW": 0,
+        "DUPLICATE": 100000,
+        "REPLAYED": 0
+      },
+      "reconciliation": {
+        "tenant": "harbor-retail",
+        "total": 100000,
+        "accepted": 100000,
+        "review": 0,
+        "duplicates": 100000,
+        "attempts": 200000,
+        "data_quality_score": 100.0,
+        "alerts": {
+          "low_stock": 6000,
+          "mismatch": 3226
+        },
+        "sources": {
+          "inventory-api": {
+            "accepted": 100000,
+            "review": 0,
+            "duplicates": 100000,
+            "attempts": 200000,
+            "last_success": "2026-12-23T02:49:19.845909+00:00"
+          },
+          "purchase-orders": {
+            "accepted": 0,
+            "review": 0,
+            "duplicates": 0,
+            "attempts": 0,
+            "last_success": null
+          }
+        }
+      },
+      "canonical": 100000,
+      "extra_rows": 0,
+      "audit_rows": 200000
+    }
+  ]
+}

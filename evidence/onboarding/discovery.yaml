@@ -1,0 +1,14 @@
+tenant: cedar-campus
+name: Cedar Campus Equipment
+industry: Education
+owner: Fictional equipment desk, synthetic exercise
+cadence: Daily checkout export
+adapter: csv
+source: checkouts
+external_id: loan_number
+canonical_mapping:
+  loan_id: loan_number
+  sku: asset_tag
+  facility: desk
+  occurred_at: checked_out_at
+acceptance: All three loans load and replay without adding duplicate records.

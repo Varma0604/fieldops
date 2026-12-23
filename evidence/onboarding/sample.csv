@@ -1,0 +1,4 @@
+loan_number,asset_tag,desk,checked_out_at
+L1,CAM-12,North,2026-12-14T16:00:00Z
+L2,MIC-50,East,2026-12-15T12:30:00Z
+L3,CAM-12,North,2026-12-16T17:30:00Z

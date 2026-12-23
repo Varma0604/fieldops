@@ -1,0 +1,16 @@
+tenant: harbor-retail
+name: Harbor Retail
+industry: Retail
+sources:
+  inventory-api:
+    adapter: rest
+    id: snapshot_id
+    mapping: {sku: item_code, on_hand: available_units, expected: expected_units, occurred_at: snapshot_at, facility: warehouse, priority: restock_priority}
+    required: [sku, on_hand, occurred_at, facility]
+    low_stock: 5
+    url_env: HARBOR_INVENTORY_URL
+  purchase-orders:
+    adapter: csv
+    id: po_id
+    mapping: {order_id: po_id, sku: item_code, quantity: quantity, facility: warehouse, occurred_at: ordered_at}
+    required: [order_id, sku, quantity, facility, occurred_at]

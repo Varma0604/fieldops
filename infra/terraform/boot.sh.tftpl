@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euo pipefail
+dnf install -y docker
+systemctl enable --now docker
+mkdir -p /usr/local/lib/docker/cli-plugins /opt/fieldops
+plugin=/usr/local/lib/docker/cli-plugins/docker-compose
+curl --retry 4 -fsSL https://github.com/docker/compose/releases/download/v2.39.4/docker-compose-linux-x86_64 -o "$plugin"
+echo "7af95166a730b87e172d4fc9aefea8725d3c6c7327d59149267b452114ddb7d4  $plugin" | sha256sum -c -
+chmod +x "$plugin"
+cd /opt/fieldops
+export AWS_DEFAULT_REGION='${region}'
+for i in {1..10}; do
+  aws s3 cp 's3://${bucket}/${key}' /tmp/fieldops.tgz && break
+  sleep 6
+done
+echo '${checksum}  /tmp/fieldops.tgz' | sha256sum -c -
+tar xzf /tmp/fieldops.tgz
+bash scripts/init-local.sh
+cat >docker-compose.override.yml <<'YAML'
+x-logs: &logs
+  driver: awslogs
+  options:
+    awslogs-group: "${group}"
+    awslogs-region: "${region}"
+    tag: "{{.Name}}-{{.ID}}"
+services:
+  postgres: {logging: *logs}
+  redis: {logging: *logs}
+  inventory: {logging: *logs}
+  api: {logging: *logs}
+  worker: {logging: *logs}
+  dashboard: {logging: *logs}
+  prometheus: {logging: *logs}
+YAML
+COMPOSE_PARALLEL_LIMIT=1 docker compose up -d --build --wait
+docker compose exec -T api python -m tools.demo
+docker compose exec -T worker python -m app.worker enqueue --offset 900 --limit 250 --wait
+curl --retry 10 --retry-connrefused -fsS http://localhost:3000/ | grep 'Harbor Retail' >/dev/null
+touch /opt/fieldops/.ready
